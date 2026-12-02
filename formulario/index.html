@@ -20,7 +20,8 @@ h1,h2,.d{font-family:"Lilita One",Impact,"Arial Narrow",sans-serif;font-weight:4
 .star{position:absolute;background:var(--cyan);clip-path:polygon(50% 0,60% 35%,100% 20%,70% 50%,100% 80%,60% 65%,50% 100%,40% 65%,0 80%,30% 50%,0 20%,40% 35%);animation:spin 12s linear infinite}
 .globe{position:absolute;width:90px;height:90px;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--white) 12px 15px),repeating-linear-gradient(0deg,transparent 0 12px,var(--white) 12px 15px);border:5px solid #fff;opacity:.9}
 .smile{position:absolute;width:64px;height:64px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;font-size:1.6rem}
-.sticker{position:absolute;background:var(--pink);color:#fff;padding:6px 12px;border-radius:10px;font:400 1.1rem "Lilita One",Impact,sans-serif;transform:rotate(8deg)}
+.sticker{display:inline-block;margin-top:22px;background:var(--pink);color:#fff;padding:8px 14px;border-radius:12px;font:400 1.1rem "Lilita One",Impact,sans-serif;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--deep)}
+.hero>small,.hero>h1,.hero>p,.hero>.btn,.hero>.sticker{position:relative;z-index:2}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{from{transform:scale(.7);opacity:0}}
 #cad{padding:40px 16px 60px;max-width:560px;margin:auto}
 .card{background:var(--card);color:var(--ink);border-radius:28px;padding:24px 20px;box-shadow:8px 8px 0 var(--deep);animation:pop .4s both}
@@ -41,6 +42,12 @@ input:focus,select:focus{outline:0;border-color:var(--blue)}
 .area.on{border-color:var(--blue);background:#dfe6ff;box-shadow:3px 3px 0 var(--cyan)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;margin-top:14px}.chk input{width:22px;height:22px;flex:none}
 .note{background:#e8fffd;border-radius:14px;padding:10px 12px;font-size:.88rem;margin-top:12px}
+input[type=text],input[type=tel],input[type=date],select{-webkit-appearance:none;appearance:none;display:block;min-height:52px;min-width:0;max-width:100%;font-size:16px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+select{padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230a2fd0' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+a.btn{display:block;line-height:1.2}.btn{max-width:100%}
+@media(max-width:480px){.card{padding:20px 16px;border-radius:22px;box-shadow:5px 5px 0 var(--deep)}.card h2{font-size:1.8rem}.hero h1{font-size:clamp(2.8rem,17vw,5rem)}.opt{font-size:1.1rem;padding:16px}.btn{font-size:1.15rem}#cad{padding:28px 14px 48px}.globe{transform:scale(.8)}}
+@media(max-width:340px){.areas{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 footer{text-align:center;padding:20px;font-size:.85rem;opacity:.8}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -51,12 +58,12 @@ footer{text-align:center;padding:20px;font-size:.85rem;opacity:.8}
  <div class="star" style="width:100px;height:100px;bottom:8%;left:-20px;background:var(--yellow)"></div>
  <div class="globe" style="top:4%;left:-18px"></div>
  <div class="globe" style="bottom:6%;right:-14px;width:70px;height:70px"></div>
- <div class="smile" style="top:14%;left:44%">:)</div>
- <div class="sticker" style="top:36%;right:6%">TEM LUGAR<br>PRA VOCÊ!</div>
- <small>QUERO SER UM</small>
+ <div class="smile" style="top:16px;left:50%;margin-left:-32px;z-index:1">:)</div>
+  <small>QUERO SER UM</small>
  <h1>VOLUN<br>TÁRIO!</h1>
  <p>Existe um lugar para você fazer parte do que Deus está fazendo. Vamos dar o primeiro passo?</p>
  <button class="btn" onclick="document.getElementById('cad').scrollIntoView()">Quero fazer parte</button>
+ <div class="sticker">TEM LUGAR PRA VOCÊ!</div>
 </header>
 
 <main id="cad">
@@ -105,7 +112,7 @@ footer{text-align:center;padding:20px;font-size:.85rem;opacity:.8}
   <p>Seu cadastro foi recebido! Agora vamos caminhar juntos nessa jornada.</p>
   <p>Como você já faz parte de um PG, seu próximo passo é participar da nossa reunião de integração de novos voluntários.</p>
   <p>É nesse momento que vamos apresentar nossa cultura, explicar como funciona o voluntariado e te ajudar a encontrar o lugar ideal para servir.</p>
-  <div class="row"><button class="btn" onclick="location.reload()">Entendi, quero fazer parte!</button></div>
+  <div class="row"><a id="lnkgrupo" class="btn" style="text-align:center;text-decoration:none">Entendi, quero fazer parte!</a></div>
  </section>
 
  <section class="card step" id="nopg" hidden>
@@ -124,7 +131,7 @@ footer{text-align:center;padding:20px;font-size:.85rem;opacity:.8}
    areas.exigeBatismo: true = só aparece para batizados. */
 const CONFIG={
  webhookUrl:"https://script.google.com/macros/s/AKfycbxRE5u0jhyttsxLzMKCm5WGrvT-BUxFsfGSbFTFHJHKy6FTn68AtcLSY4905SXJjCg/exec",
- links:{menino:"https://wa.me/5551999124690?text=Oii%2C%20vim%20do%20formul%C3%A1rio.%20E%20gostaria%20de%20participar%20de%20um%20PG",menina:"https://wa.me/5551999767133?text=Oii%2C%20vim%20do%20formul%C3%A1rio.%20E%20gostaria%20de%20participar%20de%20um%20PG"},
+ links:{grupo:"https://chat.whatsapp.com/D9QmTE5RE4z94nzi0XinAJ",menino:"https://wa.me/5551999124690?text=Oii%2C%20vim%20do%20formul%C3%A1rio.%20E%20gostaria%20de%20participar%20de%20um%20PG",menina:"https://wa.me/5551999767133?text=Oii%2C%20vim%20do%20formul%C3%A1rio.%20E%20gostaria%20de%20participar%20de%20um%20PG"},
  
  areas:[
   {id:"midia",nome:"Mídia",icone:"🎥",desc:"Gravar, editar e fotografar",exigeBatismo:false},
@@ -174,7 +181,7 @@ function next(n){clear();let ok=true;
 function drawAreas(){S.areas.clear();$("areas").innerHTML=CONFIG.areas.filter(a=>S.bat==="sim"||!a.exigeBatismo).map(a=>
  `<button class="area" data-id="${a.id}"><b>${a.icone}</b><span class="n">${a.nome}</span><span>${a.desc}</span></button>`).join("");
  document.querySelectorAll(".area").forEach(b=>b.onclick=()=>{const i=b.dataset.id;if(S.areas.has(i)){S.areas.delete(i);b.classList.remove("on");$("e-areas").textContent="";return}if(S.areas.size>=2){$("e-areas").textContent="Você pode escolher no máximo 2 áreas. Desmarque uma para trocar 😉";return}S.areas.add(i);b.classList.add("on");$("e-areas").textContent=""})}
-async function finish(kind){$("lnkpg").href=CONFIG.links[$("genero").value]||"#";const d=digits(),st=kind==="ok"?CONFIG.automacao.status.ok:CONFIG.automacao.status.pg;
+async function finish(kind){$("lnkgrupo").href=CONFIG.links.grupo;$("lnkpg").href=CONFIG.links[$("genero").value]||"#";const d=digits(),st=kind==="ok"?CONFIG.automacao.status.ok:CONFIG.automacao.status.pg;
  const p={nome:$("nome").value.trim(),whatsapp:d,nascimento:$("nasc").value,genero:$("genero").value,ministerio:$("serve").value,
   consentimentoLGPD:true,participaPG:S.pg==="sim",pg:S.pg==="sim"?$("pgnome").value.trim():null,lider:$("pglider").value.trim()||null,
   batizado:S.bat?S.bat==="sim"?"BATIZADO — ELEGÍVEL PARA TODAS AS ÁREAS, SUJEITO AOS DEMAIS CRITÉRIOS.":"NÃO BATIZADO — ELEGIBILIDADE RESTRITA A ÁREAS ESPECÍFICAS.":null,
