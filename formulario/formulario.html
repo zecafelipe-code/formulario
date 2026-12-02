@@ -68,6 +68,7 @@ footer{text-align:center;padding:20px;font-size:.85rem;opacity:.8}
   <label for="zap">WhatsApp</label><input type="tel" id="zap" inputmode="numeric" placeholder="(51) 99999-9999"><div class="err" id="e-zap"></div>
   <label for="nasc">Data de nascimento</label><input type="date" id="nasc"><div class="err" id="e-nasc"></div>
   
+  <label for="genero">Você é menino ou menina?</label><select id="genero"><option value="">Selecione…</option><option value="menino">Menino</option><option value="menina">Menina</option></select><div class="err" id="e-genero"></div>
   <label for="serve">Você já serve em algum ministério?</label>
   <select id="serve"><option value="">Selecione…</option><option>Já sirvo em um ministério</option><option>Estou chegando agora</option></select><div class="err" id="e-serve"></div>
   <label class="chk"><input type="checkbox" id="lgpd"><span>Autorizo o uso dos meus dados apenas para o processo de voluntariado da igreja, conforme a LGPD. Posso pedir a exclusão quando quiser.</span></label><div class="err" id="e-lgpd"></div>
@@ -111,7 +112,7 @@ footer{text-align:center;padding:20px;font-size:.85rem;opacity:.8}
   <h2>Opa! Temos um primeiro passo 💙</h2>
   <p>Que alegria ter você com vontade de servir! Antes de fazer parte de um ministério, queremos que você esteja conectado a um PG, vivendo essa caminhada de fé e comunhão com outras pessoas.</p>
   <p>Mas não se preocupe, vamos te ajudar a encontrar um PG!</p>
-  <div class="opts"><a id="lnkpg" class="btn" style="text-align:center;text-decoration:none">Quero encontrar um PG</a><a id="lnklid" class="btn ghost" style="text-align:center;text-decoration:none">Falar com a liderança</a></div>
+  <div class="opts"><a id="lnkpg" class="btn" style="text-align:center;text-decoration:none">Quero encontrar um PG</a></div>
  </section>
 </main>
 <footer>Vamos juntos! 💙 Tem lugar para você.</footer>
@@ -123,7 +124,7 @@ footer{text-align:center;padding:20px;font-size:.85rem;opacity:.8}
    areas.exigeBatismo: true = só aparece para batizados. */
 const CONFIG={
  webhookUrl:"",
- links:{encontrarPG:"https://wa.me/55XXXXXXXXXXX?text=Quero%20encontrar%20um%20PG",lideranca:"https://wa.me/55XXXXXXXXXXX"},
+ links:{menino:"https://wa.me/5551999124690?text=Oii%2C%20vim%20do%20formul%C3%A1rio.%20E%20gostaria%20de%20participar%20de%20um%20PG",menina:"https://wa.me/5551999767133?text=Oii%2C%20vim%20do%20formul%C3%A1rio.%20E%20gostaria%20de%20participar%20de%20um%20PG"},
  
  areas:[
   {id:"midia",nome:"Mídia",icone:"🎥",desc:"Gravar, editar e fotografar",exigeBatismo:false},
@@ -139,7 +140,7 @@ const CONFIG={
 const $=id=>document.getElementById(id),S={step:0,pg:null,bat:null,areas:new Set()};
 const order=["s0","s1","s2","s3"];
 
-$("lnkpg").href=CONFIG.links.encontrarPG;$("lnklid").href=CONFIG.links.lideranca;
+
 $("zap").addEventListener("input",e=>{let d=e.target.value.replace(/\D/g,"").slice(0,11),r=d;
  if(d.length>2)r="("+d.slice(0,2)+") "+d.slice(2,d.length>10?7:6)+(d.length>(d.length>10?7:6)?"-"+d.slice(d.length>10?7:6):"");e.target.value=r});
 document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=b.dataset.v;
@@ -159,7 +160,7 @@ function next(n){clear();let ok=true;
   else if(getReg()[d])ok=bad("zap","Esse WhatsApp já está cadastrado! Fale com a liderança se precisar alterar algo.");
   const v=$("nasc").value,dt=new Date(v),age=(Date.now()-dt)/31557600000;
   if(!v||isNaN(dt))ok=bad("nasc","Informe sua data de nascimento.");else if(age<10||age>100)ok=bad("nasc","Essa data não parece certa. Confere?");
-  if(!$("serve").value)ok=bad("serve","Conta pra gente.");
+  if(!$("genero").value)ok=bad("genero","Escolha uma opção.");if(!$("serve").value)ok=bad("serve","Conta pra gente.");
   if(!$("lgpd").checked){$("e-lgpd").textContent="Precisamos da sua autorização para continuar.";ok=false}
  }
  if(n===1){if(!S.pg){$("e-pg").textContent="Escolha uma opção.";ok=false}
@@ -173,12 +174,12 @@ function next(n){clear();let ok=true;
 function drawAreas(){S.areas.clear();$("areas").innerHTML=CONFIG.areas.filter(a=>S.bat==="sim"||!a.exigeBatismo).map(a=>
  `<button class="area" data-id="${a.id}"><b>${a.icone}</b><span class="n">${a.nome}</span><span>${a.desc}</span></button>`).join("");
  document.querySelectorAll(".area").forEach(b=>b.onclick=()=>{const i=b.dataset.id;if(S.areas.has(i)){S.areas.delete(i);b.classList.remove("on");$("e-areas").textContent="";return}if(S.areas.size>=2){$("e-areas").textContent="Você pode escolher no máximo 2 áreas. Desmarque uma para trocar 😉";return}S.areas.add(i);b.classList.add("on");$("e-areas").textContent=""})}
-async function finish(kind){const d=digits(),st=kind==="ok"?CONFIG.automacao.status.ok:CONFIG.automacao.status.pg;
- const p={nome:$("nome").value.trim(),whatsapp:d,nascimento:$("nasc").value,ministerio:$("serve").value,
+async function finish(kind){$("lnkpg").href=CONFIG.links[$("genero").value]||"#";const d=digits(),st=kind==="ok"?CONFIG.automacao.status.ok:CONFIG.automacao.status.pg;
+ const p={nome:$("nome").value.trim(),whatsapp:d,nascimento:$("nasc").value,genero:$("genero").value,ministerio:$("serve").value,
   consentimentoLGPD:true,participaPG:S.pg==="sim",pg:S.pg==="sim"?$("pgnome").value.trim():null,lider:$("pglider").value.trim()||null,
   batizado:S.bat?S.bat==="sim"?"BATIZADO — ELEGÍVEL PARA TODAS AS ÁREAS, SUJEITO AOS DEMAIS CRITÉRIOS.":"NÃO BATIZADO — ELEGIBILIDADE RESTRITA A ÁREAS ESPECÍFICAS.":null,
   areas:[...S.areas],status:st,mensagemAutomatica:kind==="ok"?CONFIG.automacao.mensagem:null,criadoEm:new Date().toISOString()};
  try{const r=getReg();r[d]=p;localStorage.setItem("vol_regs",JSON.stringify(r))}catch(e){}
- if(CONFIG.webhookUrl){try{await fetch(CONFIG.webhookUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})}catch(e){console.warn("Webhook indisponível",e)}}
+ if(CONFIG.webhookUrl){try{await fetch(CONFIG.webhookUrl,{method:"POST",mode:"no-cors",body:JSON.stringify(p)})}catch(e){console.warn("Webhook indisponível",e)}}
  show(kind)}
 </script></body></html>
