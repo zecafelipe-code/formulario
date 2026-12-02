@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quero ser um Voluntário</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0a2fd0;--deep:#061a8a;--cyan:#4ee8e0;--white:#fff;--yellow:#ffe24a;--pink:#ff6fb5;--card:#fff;--ink:#07175e;--err:#ff4d6d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blue);color:var(--white);font:800 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:hidden;
+background-image:linear-gradient(rgba(78,232,224,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(78,232,224,.12) 1px,transparent 1px);background-size:36px 36px}
+h1,h2,.d{font-family:"Lilita One",Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:.95}
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px;position:relative;overflow:hidden}
+.hero small{font:400 1.1rem "Lilita One",Impact,sans-serif;letter-spacing:.12em}
+.hero h1{font-size:clamp(3rem,15vw,8rem);color:var(--cyan);text-shadow:4px 4px 0 var(--deep);margin:6px 0 18px;animation:pop .7s both}
+.hero p{max-width:32ch;margin:0 auto 24px;font-size:1.1rem}
+.btn{border:0;border-radius:999px;padding:16px 28px;font:400 1.3rem "Lilita One",Impact,sans-serif;text-transform:uppercase;background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--deep);transition:transform .15s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:0 5px 0 var(--cyan);border:3px solid var(--blue)}.btn.ghost:active{box-shadow:0 1px 0 var(--cyan)}.card .btn.ghost{flex:0 0 38%}
+.star{position:absolute;background:var(--cyan);clip-path:polygon(50% 0,60% 35%,100% 20%,70% 50%,100% 80%,60% 65%,50% 100%,40% 65%,0 80%,30% 50%,0 20%,40% 35%);animation:spin 12s linear infinite}
+.globe{position:absolute;width:90px;height:90px;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--white) 12px 15px),repeating-linear-gradient(0deg,transparent 0 12px,var(--white) 12px 15px);border:5px solid #fff;opacity:.9}
+.smile{position:absolute;width:64px;height:64px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;font-size:1.6rem}
+.sticker{position:absolute;background:var(--pink);color:#fff;padding:6px 12px;border-radius:10px;font:400 1.1rem "Lilita One",Impact,sans-serif;transform:rotate(8deg)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{from{transform:scale(.7);opacity:0}}
+#cad{padding:40px 16px 60px;max-width:560px;margin:auto}
+.card{background:var(--card);color:var(--ink);border-radius:28px;padding:24px 20px;box-shadow:8px 8px 0 var(--deep);animation:pop .4s both}
+.card h2{font-size:2.1rem;color:var(--blue);margin-bottom:6px}
+.card p.s{margin:0 0 16px;opacity:.75}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:9px;margin-bottom:16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cyan);border-radius:9px;transition:width .4s}
+label{display:block;margin:12px 0 4px;font-size:.9rem}
+input[type=text],input[type=tel],input[type=date],select{width:100%;padding:14px;border:3px solid #cdd6ff;border-radius:16px;font:inherit;color:var(--ink);background:#f4f6ff}
+input:focus,select:focus{outline:0;border-color:var(--blue)}
+.bad{border-color:var(--err)!important}.err{color:var(--err);font-size:.85rem;min-height:1em}
+.row{display:flex;gap:10px;margin-top:20px}.row .btn{flex:1;padding:14px 10px}
+.opts{display:grid;gap:12px;margin-top:10px}
+.opt{border:3px solid var(--blue);border-radius:20px;padding:18px;background:#fff;color:var(--blue);font:400 1.3rem "Lilita One",Impact,sans-serif;text-transform:uppercase;cursor:pointer;text-align:left;transition:.15s}
+.opt.on{background:var(--blue);color:#fff;transform:scale(1.02)}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.area{border:3px solid #cdd6ff;border-radius:18px;padding:12px;cursor:pointer;background:#f4f6ff;font:inherit;color:var(--ink);text-align:left}
+.area b{display:block;font-size:1.5rem}.area span{font-size:.8rem;opacity:.8;display:block}.area .n{font-weight:800;font-size:1rem}
+.area.on{border-color:var(--blue);background:#dfe6ff;box-shadow:3px 3px 0 var(--cyan)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;margin-top:14px}.chk input{width:22px;height:22px;flex:none}
+.note{background:#e8fffd;border-radius:14px;padding:10px 12px;font-size:.88rem;margin-top:12px}
+[hidden]{display:none!important}
+footer{text-align:center;padding:20px;font-size:.85rem;opacity:.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<header class="hero">
+ <div class="star" style="width:130px;height:130px;top:5%;right:-20px"></div>
+ <div class="star" style="width:100px;height:100px;bottom:8%;left:-20px;background:var(--yellow)"></div>
+ <div class="globe" style="top:4%;left:-18px"></div>
+ <div class="globe" style="bottom:6%;right:-14px;width:70px;height:70px"></div>
+ <div class="smile" style="top:14%;left:44%">:)</div>
+ <div class="sticker" style="top:36%;right:6%">TEM LUGAR<br>PRA VOCÊ!</div>
+ <small>QUERO SER UM</small>
+ <h1>VOLUN<br>TÁRIO!</h1>
+ <p>Existe um lugar para você fazer parte do que Deus está fazendo. Vamos dar o primeiro passo?</p>
+ <button class="btn" onclick="document.getElementById('cad').scrollIntoView()">Quero fazer parte</button>
+</header>
+
+<main id="cad">
+ <div class="bar"><i id="pb" style="width:0"></i></div>
+
+ <section class="card step" id="s0">
+  <h2>Quem é você?</h2><p class="s">Conta pra gente quem vai caminhar junto 💙</p>
+  <label for="nome">Nome completo</label><input type="text" id="nome" autocomplete="name"><div class="err" id="e-nome"></div>
+  <label for="zap">WhatsApp</label><input type="tel" id="zap" inputmode="numeric" placeholder="(51) 99999-9999"><div class="err" id="e-zap"></div>
+  <label for="nasc">Data de nascimento</label><input type="date" id="nasc"><div class="err" id="e-nasc"></div>
+  
+  <label for="serve">Você já serve em algum ministério?</label>
+  <select id="serve"><option value="">Selecione…</option><option>Já sirvo em um ministério</option><option>Estou chegando agora</option></select><div class="err" id="e-serve"></div>
+  <label class="chk"><input type="checkbox" id="lgpd"><span>Autorizo o uso dos meus dados apenas para o processo de voluntariado da igreja, conforme a LGPD. Posso pedir a exclusão quando quiser.</span></label><div class="err" id="e-lgpd"></div>
+  <div class="row"><button class="btn" onclick="next(0)">Continuar</button></div>
+ </section>
+
+ <section class="card step" id="s1" hidden>
+  <h2>Você faz parte de um PG?</h2><p class="s">Servir começa em comunhão.</p>
+  <div class="opts"><button class="opt" data-k="pg" data-v="sim">Sim, faço parte</button><button class="opt" data-k="pg" data-v="nao">Ainda não</button></div>
+  <div class="err" id="e-pg"></div>
+  <div id="pgx" hidden>
+   <label for="pgnome">Qual PG você participa?</label><input type="text" id="pgnome"><div class="err" id="e-pgnome"></div>
+   <label for="pglider">Quem é o líder do seu PG? (opcional)</label><input type="text" id="pglider">
+  </div>
+  <div class="row"><button class="btn" onclick="next(1)">Continuar</button></div>
+ </section>
+
+ <section class="card step" id="s2" hidden>
+  <h2>Você já foi batizado?</h2><p class="s">Sem pressão: cada área tem seu requisito.</p>
+  <div class="opts"><button class="opt" data-k="bat" data-v="sim">Sim, já fui batizado</button><button class="opt" data-k="bat" data-v="nao">Ainda não</button></div>
+  <div class="err" id="e-bat"></div>
+  <div class="note" id="batnote" hidden>Cada área possui requisitos específicos, mas existem muitos lugares onde você pode começar a servir! Vamos te ajudar a encontrar o lugar ideal para você.</div>
+  <div class="row"><button class="btn" onclick="next(2)">Continuar</button></div>
+ </section>
+
+ <section class="card step" id="s3" hidden>
+  <h2>Onde você quer servir?</h2><p class="s">Escolha até 2 áreas.</p>
+  <div class="areas" id="areas"></div><div class="err" id="e-areas"></div>
+  <div class="row"><button class="btn" onclick="next(3)">Enviar</button></div>
+ </section>
+
+ <section class="card step" id="ok" hidden>
+  <h2>Você deu o primeiro passo! 💙</h2>
+  <p>Seu cadastro foi recebido! Agora vamos caminhar juntos nessa jornada.</p>
+  <p>Como você já faz parte de um PG, seu próximo passo é participar da nossa reunião de integração de novos voluntários.</p>
+  <p>É nesse momento que vamos apresentar nossa cultura, explicar como funciona o voluntariado e te ajudar a encontrar o lugar ideal para servir.</p>
+  <div class="row"><button class="btn" onclick="location.reload()">Entendi, quero fazer parte!</button></div>
+ </section>
+
+ <section class="card step" id="nopg" hidden>
+  <h2>Opa! Temos um primeiro passo 💙</h2>
+  <p>Que alegria ter você com vontade de servir! Antes de fazer parte de um ministério, queremos que você esteja conectado a um PG, vivendo essa caminhada de fé e comunhão com outras pessoas.</p>
+  <p>Mas não se preocupe, vamos te ajudar a encontrar um PG!</p>
+  <div class="opts"><a id="lnkpg" class="btn" style="text-align:center;text-decoration:none">Quero encontrar um PG</a><a id="lnklid" class="btn ghost" style="text-align:center;text-decoration:none">Falar com a liderança</a></div>
+ </section>
+</main>
+<footer>Vamos juntos! 💙 Tem lugar para você.</footer>
+
+<script>
+/* ===== CONFIGURAÇÃO (edite aqui, sem mexer no resto do código) =====
+   webhookUrl: endpoint (Voluts, Make, n8n, Zapier, API do WhatsApp…) que recebe o JSON do cadastro.
+   Vazio = só salva no navegador. Quem integra deve também aplicar deduplicação por telefone no servidor.
+   areas.exigeBatismo: true = só aparece para batizados. */
+const CONFIG={
+ webhookUrl:"",
+ links:{encontrarPG:"https://wa.me/55XXXXXXXXXXX?text=Quero%20encontrar%20um%20PG",lideranca:"https://wa.me/55XXXXXXXXXXX"},
+ 
+ areas:[
+  {id:"midia",nome:"Mídia",icone:"🎥",desc:"Gravar, editar e fotografar",exigeBatismo:false},
+  {id:"atm",nome:"ATM",icone:"🤝",desc:"Receber, conversar e ajudar",exigeBatismo:true},
+  {id:"musica",nome:"Música",icone:"🎸",desc:"Cantar ou tocar um instrumento",exigeBatismo:true},
+  {id:"storys",nome:"Storys",icone:"📱",desc:"Criar conteúdo e redes sociais",exigeBatismo:false},
+  {id:"iluminacao",nome:"Iluminação",icone:"💡",desc:"Luzes e a vibe do culto com a banda",exigeBatismo:false},
+  {id:"intercessao",nome:"Intercessão",icone:"🙏",desc:"Orar e cuidar da atmosfera espiritual",exigeBatismo:true}
+ ],
+ automacao:{status:{pg:"AGUARDANDO CONEXÃO COM PG",ok:"APTO PARA INTEGRAÇÃO"},
+  mensagem:"Fala, voluntário! 💙 Seu cadastro foi recebido e estamos muito felizes por você querer fazer parte do nosso time!\n\nVocê agora faz parte da jornada de novos voluntários. Nosso próximo passo será a reunião de integração, onde vamos compartilhar um pouco mais sobre nossa cultura, como funcionamos e como você pode fazer parte disso.\n\nEm breve você receberá mais informações sobre a data da reunião. Estamos juntos nessa!"}
+};
+const $=id=>document.getElementById(id),S={step:0,pg:null,bat:null,areas:new Set()};
+const order=["s0","s1","s2","s3"];
+
+$("lnkpg").href=CONFIG.links.encontrarPG;$("lnklid").href=CONFIG.links.lideranca;
+$("zap").addEventListener("input",e=>{let d=e.target.value.replace(/\D/g,"").slice(0,11),r=d;
+ if(d.length>2)r="("+d.slice(0,2)+") "+d.slice(2,d.length>10?7:6)+(d.length>(d.length>10?7:6)?"-"+d.slice(d.length>10?7:6):"");e.target.value=r});
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=b.dataset.v;
+ document.querySelectorAll(`.opt[data-k=${k}]`).forEach(x=>x.classList.toggle("on",x===b));
+ if(k==="pg")$("pgx").hidden=S.pg!=="sim";if(k==="bat")$("batnote").hidden=S.bat!=="nao";$("e-"+k).textContent=""});
+function show(id){document.querySelectorAll(".step").forEach(s=>s.hidden=s.id!==id);const i=order.indexOf(id);
+ $("pb").style.width=(i<0?100:(i/4*100+10))+"%";$("cad").scrollIntoView()}
+function bad(f,msg){$("e-"+f).textContent=msg;const el=$(f);if(el)el.classList.add("bad");return false}
+function clear(){document.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));document.querySelectorAll(".err").forEach(x=>x.textContent="")}
+function back(){S.step--;show(order[S.step])}
+function digits(){return $("zap").value.replace(/\D/g,"")}
+function getReg(){try{return JSON.parse(localStorage.getItem("vol_regs")||"{}")}catch(e){return{}}}
+function next(n){clear();let ok=true;
+ if(n===0){
+  if($("nome").value.trim().split(/\s+/).length<2)ok=bad("nome","Coloca seu nome e sobrenome 😉");
+  const d=digits();if(d.length<10||d.length>11||+d.slice(0,2)<11)ok=bad("zap","Confere o WhatsApp com DDD.");
+  else if(getReg()[d])ok=bad("zap","Esse WhatsApp já está cadastrado! Fale com a liderança se precisar alterar algo.");
+  const v=$("nasc").value,dt=new Date(v),age=(Date.now()-dt)/31557600000;
+  if(!v||isNaN(dt))ok=bad("nasc","Informe sua data de nascimento.");else if(age<10||age>100)ok=bad("nasc","Essa data não parece certa. Confere?");
+  if(!$("serve").value)ok=bad("serve","Conta pra gente.");
+  if(!$("lgpd").checked){$("e-lgpd").textContent="Precisamos da sua autorização para continuar.";ok=false}
+ }
+ if(n===1){if(!S.pg){$("e-pg").textContent="Escolha uma opção.";ok=false}
+  else if(S.pg==="sim"&&!$("pgnome").value.trim())ok=bad("pgnome","Qual o nome do seu PG?");
+  else if(S.pg==="nao"){if(ok)return finish("nopg")}}
+ if(n===2&&!S.bat){$("e-bat").textContent="Escolha uma opção.";ok=false}
+ if(n===3&&!S.areas.size){$("e-areas").textContent="Escolha pelo menos uma área.";ok=false}
+ if(!ok)return;
+ if(n===3)return finish("ok");
+ S.step++;if(S.step===3)drawAreas();show(order[S.step])}
+function drawAreas(){S.areas.clear();$("areas").innerHTML=CONFIG.areas.filter(a=>S.bat==="sim"||!a.exigeBatismo).map(a=>
+ `<button class="area" data-id="${a.id}"><b>${a.icone}</b><span class="n">${a.nome}</span><span>${a.desc}</span></button>`).join("");
+ document.querySelectorAll(".area").forEach(b=>b.onclick=()=>{const i=b.dataset.id;if(S.areas.has(i)){S.areas.delete(i);b.classList.remove("on");$("e-areas").textContent="";return}if(S.areas.size>=2){$("e-areas").textContent="Você pode escolher no máximo 2 áreas. Desmarque uma para trocar 😉";return}S.areas.add(i);b.classList.add("on");$("e-areas").textContent=""})}
+async function finish(kind){const d=digits(),st=kind==="ok"?CONFIG.automacao.status.ok:CONFIG.automacao.status.pg;
+ const p={nome:$("nome").value.trim(),whatsapp:d,nascimento:$("nasc").value,ministerio:$("serve").value,
+  consentimentoLGPD:true,participaPG:S.pg==="sim",pg:S.pg==="sim"?$("pgnome").value.trim():null,lider:$("pglider").value.trim()||null,
+  batizado:S.bat?S.bat==="sim"?"BATIZADO — ELEGÍVEL PARA TODAS AS ÁREAS, SUJEITO AOS DEMAIS CRITÉRIOS.":"NÃO BATIZADO — ELEGIBILIDADE RESTRITA A ÁREAS ESPECÍFICAS.":null,
+  areas:[...S.areas],status:st,mensagemAutomatica:kind==="ok"?CONFIG.automacao.mensagem:null,criadoEm:new Date().toISOString()};
+ try{const r=getReg();r[d]=p;localStorage.setItem("vol_regs",JSON.stringify(r))}catch(e){}
+ if(CONFIG.webhookUrl){try{await fetch(CONFIG.webhookUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})}catch(e){console.warn("Webhook indisponível",e)}}
+ show(kind)}
+</script></body></html>
