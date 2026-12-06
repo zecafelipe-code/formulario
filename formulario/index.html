@@ -73,7 +73,7 @@ footer{text-align:center;padding:20px;font-size:.85rem;opacity:.8}
   <h2>Quem é você?</h2><p class="s">Conta pra gente quem vai caminhar junto 💙</p>
   <label for="nome">Nome completo</label><input type="text" id="nome" autocomplete="name"><div class="err" id="e-nome"></div>
   <label for="zap">WhatsApp</label><input type="tel" id="zap" inputmode="numeric" placeholder="(51) 99999-9999"><div class="err" id="e-zap"></div>
-  <label for="nasc">Data de nascimento</label><input type="date" id="nasc"><div class="err" id="e-nasc"></div>
+  <label for="nasc">Data de nascimento (a partir de 13 anos)</label><input type="date" id="nasc"><div class="err" id="e-nasc"></div>
   
   <label for="genero">Você é menino ou menina?</label><select id="genero"><option value="">Selecione…</option><option value="menino">Menino</option><option value="menina">Menina</option></select><div class="err" id="e-genero"></div>
   <label for="serve">Você já serve em algum ministério?</label>
@@ -159,6 +159,8 @@ function bad(f,msg){$("e-"+f).textContent=msg;const el=$(f);if(el)el.classList.a
 function clear(){document.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));document.querySelectorAll(".err").forEach(x=>x.textContent="")}
 function back(){S.step--;show(order[S.step])}
 function digits(){return $("zap").value.replace(/\D/g,"")}
+const IDADE_MIN=13;
+function idade(v){const[y,m,d]=v.split("-").map(Number),h=new Date();let a=h.getFullYear()-y;if(h.getMonth()+1<m||(h.getMonth()+1===m&&h.getDate()<d))a--;return a}
 function getReg(){try{return JSON.parse(localStorage.getItem("vol_regs")||"{}")}catch(e){return{}}}
 function next(n){clear();let ok=true;
  if(n===0){
@@ -166,7 +168,7 @@ function next(n){clear();let ok=true;
   const d=digits();if(d.length<10||d.length>11||+d.slice(0,2)<11)ok=bad("zap","Confere o WhatsApp com DDD.");
   else if(getReg()[d])ok=bad("zap","Esse WhatsApp já está cadastrado! Fale com a liderança se precisar alterar algo.");
   const v=$("nasc").value,dt=new Date(v),age=(Date.now()-dt)/31557600000;
-  if(!v||isNaN(dt))ok=bad("nasc","Informe sua data de nascimento.");else if(age<10||age>100)ok=bad("nasc","Essa data não parece certa. Confere?");
+  if(!v||isNaN(dt))ok=bad("nasc","Informe sua data de nascimento.");else if(dt>new Date()||idade(v)>100)ok=bad("nasc","Essa data não parece certa. Confere?");else if(idade(v)<IDADE_MIN)ok=bad("nasc","O voluntariado é a partir dos "+IDADE_MIN+" anos. Quando você completar, vai ser um prazer ter você com a gente! 💙");
   if(!$("genero").value)ok=bad("genero","Escolha uma opção.");if(!$("serve").value)ok=bad("serve","Conta pra gente.");
   if(!$("lgpd").checked){$("e-lgpd").textContent="Precisamos da sua autorização para continuar.";ok=false}
  }
